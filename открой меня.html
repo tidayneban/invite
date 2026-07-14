@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Приглашение на свидание 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ffd6e0, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Плавающие сердечки */
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.6;
+            animation: floatUp 8s infinite ease-in;
+            color: #ff4d6d;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+                transform: translateY(90vh) scale(1);
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-10vh) scale(0.5);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.4);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.2em;
+            color: #c9184a;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            color: #800f2f;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #590d22;
+            font-size: 0.95em;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #ffb3c6;
+            border-radius: 20px;
+            font-size: 1em;
+            font-family: inherit;
+            background: white;
+            transition: all 0.3s;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 0 3px rgba(255, 77, 109, 0.2);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #ff4d6d, #c9184a);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(201, 24, 74, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .small-note {
+            margin-top: 20px;
+            font-size: 0.8em;
+            color: #888;
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+        }
+
+        /* Кастомная стрелка для select */
+        .select-wrapper {
+            position: relative;
+        }
+        .select-wrapper::after {
+            content: "▼";
+            font-size: 0.8em;
+            color: #ff4d6d;
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Анимированные сердечки на фоне -->
+    <div class="hearts" id="heartsContainer"></div>
+
+    <div class="container">
+        <h1>💌 Приглашение на свидание</h1>
+        <p class="subtitle">Я очень хочу увидеться с тобой. Выбери удобный день, время и место, а я всё организую ✨</p>
+
+     
+        <form id="inviteForm" 
+              action="https://formspree.io/f/mbdnlrjg" 
+              method="POST" 
+              target="_blank">
+
+            <!-- Тема письма, которое тебе придёт -->
+            <input type="hidden" name="_subject" value="💖 Ответ на приглашение!">
+
+          
+
+            <div class="form-group">
+                <label for="place">📍 Место встречи</label>
+                <div class="select-wrapper">
+                    <select id="place" name="Место" required>
+                        <option value="" disabled selected>Выбери идеальное место...</option>
+                        <option value="Уютное кафе">☕ Уютное кафе</option>
+                        <option value="Романтический ужин">🍝 Романтический ужин</option>
+                        <option value="Кинотеатр">🎬 Кинотеатр</option>
+                        <option value="Прогулка в парке">🌳 Прогулка в парке</option>
+                        <option value="Свой вариант">🎁 Свой вариант (напиши в пожеланиях)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="date">📅 Дата</label>
+                <input type="date" id="date" name="Дата" required>
+            </div>
+
+            <div class="form-group">
+                <label for="time">⏰ Время</label>
+                <input type="time" id="time" name="Время" required>
+            </div>
+
+            <div class="form-group">
+                <label for="message">💬 Особые пожелания или намёки</label>
+                <textarea id="message" name="Пожелания" placeholder="Может, есть что-то, что ты давно хотела попробовать..."></textarea>
+            </div>
+
+            <button type="submit">Отправить ответ ❤️</button>
+            <p class="small-note">После отправки откроется окошко с подтверждением, а я получу твой выбор на почту 💌</p>
+        </form>
+    </div>
+
+    <script>
+        // Установим минимальную дату – завтрашний день (чтобы нельзя было выбрать прошлое)
+        const dateInput = document.getElementById('date');
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        const yyyy = tomorrow.getFullYear();
+        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
+        const dd = String(tomorrow.getDate()).padStart(2, '0');
+        dateInput.min = `${yyyy}-${mm}-${dd}`;
+        // Можно и максимальную дату поставить, например, через месяц
+        const maxDate = new Date();
+        maxDate.setMonth(maxDate.getMonth() + 1);
+        const maxY = maxDate.getFullYear();
+        const maxM = String(maxDate.getMonth() + 1).padStart(2, '0');
+        const maxD = String(maxDate.getDate()).padStart(2, '0');
+        dateInput.max = `${maxY}-${maxM}-${maxD}`;
+
+        // Генерация плавающих сердечек
+        const heartsContainer = document.getElementById('heartsContainer');
+        const heartEmojis = ['❤️', '💕', '💖', '💗', '💘', '💝', '💟', '♥️'];
+        for (let i = 0; i < 25; i++) {
+            const heart = document.createElement('span');
+            heart.className = 'heart-float';
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 8 + 's';
+            heart.style.fontSize = (16 + Math.random() * 30) + 'px';
+            heart.style.animationDuration = (6 + Math.random() * 10) + 's';
+            heartsContainer.appendChild(heart);
+        }
+    </script>
+</body>
+</html>
